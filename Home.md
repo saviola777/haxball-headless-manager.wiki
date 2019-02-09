@@ -4,7 +4,7 @@ To turn a regular headless script into an HHM plugin, nothing has to be changed
 unless
 
 * the script requires the room to be up and running at load time; it is best to not run any code at load time that is not wrapped in an event handler,
-* the script uses custom intervals to execute logic (these can be turned into room event handlers using the `saviola/cron` plugin),
+* the script uses custom intervals to execute logic (these can be turned into room event handlers using the `sav/cron` plugin),
 * the script uses ES6 destructuring with default values like `function({ param = 'default' } = { param: 'something else' })`, since this is currently not [supported](https://github.com/arrizalamin/js-function-reflector/issues/17) by the library which is used to inject metadata parameters into event handlers
     
 The HHM provides a `HBInit()` function which returns a room instance just as you
@@ -23,12 +23,11 @@ In addition to the native room API, the HHM provides the following functions:
 * `getPluginSpec()`: Returns the plugin specification of this plugin (i.e.
     `room.pluginSpec`)
 * `hasPlugin(pluginName)`: Returns whether a plugin with the given name is
-    loaded and enabled
+    loaded (might be disabled though)
 * `getHandlerNames()`: Returns the handler names of this plugin
 * `getPropertyNames()`: Returns the property names of this plugin
 * `isEnabled()`: Returns whether this plugin is enabled
-* `isStarted()`: Returns whether the room is up and running
-* `triggerEvent(event, ...args)`: Allows triggering events globally, use the
+* `triggerEvent(event, ...args)`: Allows triggering events globally. Use the
     handler name without the `on` for the event. Calling event handlers on the
     room instance instead will only trigger the event handlers of your plugin
 
