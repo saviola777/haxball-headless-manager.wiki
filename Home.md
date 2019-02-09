@@ -3,10 +3,9 @@
 To turn a regular headless script into an HHM plugin, nothing has to be changed
 unless
 
-* the script requires the room to be up and running at load time; it is best to
-    not run any code at load time that is not wrapped in an event handler
-* the script uses custom intervals to execute logic (these can be turned into
-    room event handlers using the `saviola/cron` plugin)
+* the script requires the room to be up and running at load time; it is best to not run any code at load time that is not wrapped in an event handler,
+* the script uses custom intervals to execute logic (these can be turned into room event handlers using the `saviola/cron` plugin),
+* the script uses ES6 destructuring with default values like `function({ param = 'default' } = { param: 'something else' })`, since this is currently not [supported](https://github.com/arrizalamin/js-function-reflector/issues/17) by the library which is used to inject metadata parameters into event handlers
     
 The HHM provides a `HBInit()` function which returns a room instance just as you
 would expect, parameters to this function are ignored.
