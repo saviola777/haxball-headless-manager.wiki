@@ -71,6 +71,8 @@ This also works recursively for nested arrays / objects.
 
 * `onLoad`: Triggered once for each plugin after all of its dependencies have
     been loaded
+* `onDisable`: Triggered before a plugin is disabled
+* `onEnable`: Triggered before a plugin is enabled
 
 ## The plugin specification
 
